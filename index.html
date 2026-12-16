@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Trilha — aprender no seu ritmo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b25;
+      --muted: #788078;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --line: #e9e9e2;
+      --green: #245c46;
+      --green-light: #e6f0e9;
+      --yellow: #f6d875;
+      --shadow: 0 12px 35px rgb(34 45 38 / 6%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #86b69b; outline-offset: 3px; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; width: 238px;
+      flex-direction: column; padding: 27px 18px; background: #fff; border-right: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; color: white; background: var(--green); border-radius: 12px; }
+    .nav-label { margin: 36px 10px 11px; color: #a0a49e; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 5px; }
+    .nav-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: #69716b; text-align: left; cursor: pointer; }
+    .nav-item:hover { background: #f5f6f2; }
+    .nav-item.active { background: var(--green-light); color: var(--green); font-weight: 700; }
+    .nav-icon { width: 20px; font-size: 17px; text-align: center; }
+    .sidebar-bottom { margin-top: auto; }
+    .profile { display: flex; align-items: center; gap: 10px; padding: 15px 6px 0; border-top: 1px solid var(--line); }
+    .avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #f7dfb3; font-size: 18px; }
+    .profile-name { font-size: 12px; font-weight: 750; }
+    .profile-year { margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .main { width: calc(100% - 238px); max-width: 1440px; margin-left: 238px; padding: 0 48px 56px; }
+    .topbar { display: flex; min-height: 82px; align-items: center; justify-content: flex-end; gap: 12px; border-bottom: 1px solid var(--line); }
+    .top-chip { display: flex; align-items: center; gap: 7px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: white; font-size: 12px; font-weight: 750; }
+    .top-chip .fire { color: #ee8b45; }
+    .icon-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; }
+    .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 29px 0 23px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    h1 { margin: 8px 0 7px; font-size: clamp(26px, 3vw, 35px); letter-spacing: -1.5px; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .week { display: flex; gap: 7px; }
+    .day { display: grid; justify-items: center; gap: 7px; color: #a3a79f; font-size: 10px; }
+    .day-dot { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: white; font-size: 12px; }
+    .day.today .day-dot { border-color: var(--green); background: var(--green); color: white; }
+    .day.done .day-dot { border-color: #d3e6d9; background: #d3e6d9; color: var(--green); }
+    .hero {
+      position: relative; display: grid; min-height: 224px; grid-template-columns: 1.2fr .8fr; overflow: hidden;
+      padding: 31px 36px; border-radius: 19px; background: #235a45; color: white;
+    }
+    .hero::after { position: absolute; right: 24%; bottom: -155px; width: 340px; height: 340px; border: 1px solid rgb(255 255 255 / 9%); border-radius: 50%; content: ""; }
+    .hero-copy { position: relative; z-index: 1; align-self: center; max-width: 490px; }
+    .hero .eyebrow { color: #c4dfcd; }
+    .hero h2 { margin: 10px 0 8px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -1px; }
+    .hero p { margin: 0 0 20px; color: #d5e5d9; font-size: 13px; line-height: 1.6; }
+    .primary-button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 10px; background: var(--yellow); color: #26332c; font-size: 12px; font-weight: 800; cursor: pointer; transition: transform .15s, background .15s; }
+    .primary-button:hover { transform: translateY(-1px); background: #ffe28c; }
+    .hero-art { position: relative; z-index: 1; display: grid; place-items: center; }
+    .owl-orbit { position: relative; display: grid; width: 155px; height: 155px; place-items: center; border: 1px solid rgb(255 255 255 / 13%); border-radius: 48% 52% 50% 46%; background: #376d55; transform: rotate(-5deg); }
+    .owl-orbit span { font-size: 82px; filter: drop-shadow(0 10px 5px rgb(0 0 0 / 15%)); }
+    .owl-caption { position: absolute; right: -9px; bottom: 3px; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; background: #fff; color: #284b38; font-size: 10px; font-weight: 800; transform: rotate(5deg); }
+    .sparkle { position: absolute; color: #f6d875; font-size: 24px; }
+    .sparkle.one { top: 5px; right: 8px; }
+    .sparkle.two { bottom: 8px; left: 3px; font-size: 16px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 15px; }
+    .section-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.45px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .text-button { padding: 6px 0; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 750; cursor: pointer; }
+    .subject-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .subject-card { display: flex; min-height: 114px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: white; text-align: left; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .subject-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .subject-emoji { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--subject-tint); font-size: 20px; }
+    .subject-name { font-size: 12px; font-weight: 750; }
+    .subject-meta { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .lower-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .panel { padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: white; }
+    .panel h3 { margin: 0; font-size: 14px; }
+    .panel-subtitle { margin: 5px 0 14px; color: var(--muted); font-size: 11px; }
+    .mission-row { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-top: 1px solid #f0f0eb; }
+    .mission-icon { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: #f8f2dd; }
+    .mission-text { min-width: 0; flex: 1; }
+    .mission-title { font-size: 11px; font-weight: 750; }
+    .mission-detail { margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .mission-status { display: grid; width: 23px; height: 23px; place-items: center; border: 1px solid #e8e9e2; border-radius: 50%; background: white; color: var(--green); font-size: 11px; }
+    .mission-status.complete { border-color: #dcecdf; background: #e6f0e9; }
+    .streak-panel { background: #f7f1df; border-color: #f0e8cf; }
+    .streak-top { display: flex; align-items: center; justify-content: space-between; }
+    .streak-big { margin: 17px 0 4px; font-size: 31px; font-weight: 850; letter-spacing: -1.5px; }
+    .streak-big span { font-size: 17px; }
+    .streak-panel p { margin: 0; color: #797261; font-size: 11px; line-height: 1.6; }
+    .streak-days { display: flex; justify-content: space-between; margin-top: 18px; }
+    .streak-day { display: grid; justify-items: center; gap: 6px; color: #938b77; font-size: 9px; }
+    .streak-day span { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #fffdf6; font-size: 11px; }
+    .streak-day.active span { background: #f1bd62; color: #513e1e; }
+    .view-title { margin: 28px 0 18px; }
+    .view-title h1 { margin-bottom: 5px; }
+    .topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .topic-card { display: flex; align-items: center; gap: 13px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; text-align: left; cursor: pointer; }
+    .topic-card:hover { border-color: #a9c7b1; }
+    .topic-num { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: var(--green-light); color: var(--green); font-size: 12px; font-weight: 800; }
+    .topic-card strong { display: block; font-size: 12px; }
+    .topic-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .activity-card { max-width: 680px; padding: 28px; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .activity-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .progress-track { height: 6px; margin: 14px 0 25px; overflow: hidden; border-radius: 10px; background: #edf0ea; }
+    .progress-track span { display: block; width: 35%; height: 100%; border-radius: inherit; background: #75a982; }
+    .activity-card h2 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.6px; }
+    .activity-prompt { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .lesson-note { margin: 0 0 19px; padding: 14px 15px; border-left: 3px solid #78a785; border-radius: 0 10px 10px 0; background: #f0f6f1; color: #435b49; font-size: 12px; line-height: 1.65; }
+    .visual-note { display: flex; align-items: center; gap: 12px; margin: 0 0 19px; padding: 14px; border-radius: 12px; background: #f4f1e4; color: #53624f; font-size: 24px; }
+    .visual-note span { color: #91a18d; font-size: 15px; }
+    .visual-note strong { font-size: 11px; font-weight: 650; line-height: 1.55; }
+    .answer-list { display: grid; gap: 9px; }
+    .answer-option { padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: white; font-size: 12px; text-align: left; cursor: pointer; }
+    .answer-option:hover { border-color: #a6c4ac; background: #f8fbf8; }
+    .answer-option.selected { border-color: #75a982; background: #edf5ef; }
+    .answer-option.correct { border-color: #64a878; background: #e6f3e9; }
+    .answer-option.incorrect { border-color: #dc8c7c; background: #fcf0ed; }
+    .feedback { min-height: 24px; margin: 13px 0 4px; font-size: 12px; font-weight: 700; }
+    .feedback.good { color: #31764c; }
+    .feedback.bad { color: #b25d4d; }
+    .activity-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .secondary-button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: white; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .empty-state { padding: 30px; border: 1px dashed #d8ddd5; border-radius: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+    .curriculum-note { margin: 0 0 13px; padding: 13px 15px; border: 1px solid #e4e9e2; border-radius: 11px; background: #f0f4ef; color: #43564a; font-size: 12px; line-height: 1.6; }
+    .curriculum-note p { margin: 5px 0; }
+    .curriculum-note small { color: var(--muted); font-size: 10px; }
+    .course-progress { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--muted); font-size: 11px; }
+    .course-progress .progress-track { flex: 1; margin: 0; }
+    .review-callout { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; padding: 16px; border: 1px solid #e8dfc7; border-radius: 14px; background: #f8f2e3; }
+    .review-callout strong { display: block; font-size: 12px; }
+    .review-callout p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .feedback-form { display: grid; gap: 9px; }
+    .feedback-form select, .feedback-form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); font: inherit; font-size: 12px; }
+    .feedback-form textarea { min-height: 110px; resize: vertical; }
+    .rating-options { display: flex; gap: 7px; }
+    .rating-option { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font-size: 18px; cursor: pointer; }
+    .rating-option.selected { border-color: var(--green); background: var(--green-light); }
+    .owl-coach { display: flex; align-items: center; gap: 13px; margin: 16px 0 4px; padding: 14px 16px; border: 1px solid #dfe9df; border-radius: 14px; background: #edf4ed; }
+    .owl-coach-icon { display: grid; width: 45px; height: 45px; flex: 0 0 auto; place-items: center; border-radius: 15px; background: #dceadc; font-size: 27px; }
+    .owl-coach-copy { min-width: 0; flex: 1; }
+    .owl-coach-copy strong { font-size: 12px; }
+    .owl-coach-copy p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .owl-coach .text-button { flex: 0 0 auto; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; overflow-y: auto; padding: 20px; background: rgb(25 35 29 / 54%); }
+    .modal { width: min(440px, 100%); padding: 28px; border-radius: 20px; background: white; box-shadow: 0 24px 80px rgb(0 0 0 / 20%); }
+    .modal-mark { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 20px; border-radius: 15px; background: var(--green); color: white; font-size: 21px; }
+    .modal h2 { margin: 0 0 7px; font-size: 23px; letter-spacing: -.7px; }
+    .modal p { margin: 0 0 21px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .field-label { display: block; margin: 15px 0 7px; font-size: 11px; font-weight: 750; }
+    .modal select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font-size: 12px; }
+    .style-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .style-option { min-height: 74px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 11px; background: white; color: #68716b; font-size: 10px; cursor: pointer; }
+    .style-option span { display: block; margin-bottom: 5px; font-size: 18px; }
+    .style-option.selected { border-color: var(--green); background: #eff5f0; color: var(--green); font-weight: 750; }
+    .theme-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .theme-option { display: flex; min-height: 72px; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); color: var(--ink); text-align: left; cursor: pointer; }
+    .theme-option.selected { outline: 2px solid var(--green); outline-offset: 1px; }
+    .theme-swatch { display: block; width: 31px; height: 31px; flex: 0 0 auto; border: 1px solid rgb(0 0 0 / 12%); border-radius: 10px; }
+    .theme-swatch.light { background: linear-gradient(135deg, #f7f6f2 50%, #245c46 50%); }
+    .theme-swatch.dark { background: linear-gradient(135deg, #141b17 50%, #a3d2ae 50%); }
+    .theme-swatch.gothic { background: linear-gradient(135deg, #17111c 50%, #d2a7ed 50%); }
+    .theme-swatch.sky { background: linear-gradient(135deg, #edf7ff 50%, #367ea9 50%); }
+    .theme-option strong { display: block; font-size: 11px; }
+    .theme-option small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .modal .primary-button { width: 100%; margin-top: 22px; background: var(--green); color: white; }
+    .modal .primary-button:hover { background: #306d53; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 8; max-width: calc(100vw - 44px); padding: 13px 17px; border-radius: 11px; background: #263c30; color: white; box-shadow: var(--shadow); font-size: 12px; animation: appear .2s ease-out; }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf3ee;
+      --muted: #aab8ad;
+      --paper: #141b17;
+      --white: #202a24;
+      --line: #39463d;
+      --green: #a3d2ae;
+      --green-light: #293d30;
+      --yellow: #f6d875;
+      --shadow: 0 12px 35px rgb(0 0 0 / 22%);
+    }
+    :root[data-theme="dark"] .sidebar { background: var(--white); }
+    :root[data-theme="dark"] .nav-label,
+    :root[data-theme="dark"] .nav-item { color: #b7c3ba; }
+    :root[data-theme="dark"] .nav-item:hover { background: #29342d; }
+    :root[data-theme="dark"] .avatar { background: #594c32; }
+    :root[data-theme="dark"] .top-chip,
+    :root[data-theme="dark"] .icon-button,
+    :root[data-theme="dark"] .day-dot,
+    :root[data-theme="dark"] .subject-card,
+    :root[data-theme="dark"] .panel,
+    :root[data-theme="dark"] .topic-card,
+    :root[data-theme="dark"] .activity-card,
+    :root[data-theme="dark"] .answer-option,
+    :root[data-theme="dark"] .secondary-button,
+    :root[data-theme="dark"] .modal,
+    :root[data-theme="dark"] .modal select,
+    :root[data-theme="dark"] .style-option { background: var(--white); }
+    :root[data-theme="dark"] .day,
+    :root[data-theme="dark"] .streak-day { color: #b5c0b6; }
+    :root[data-theme="dark"] .day.done .day-dot,
+    :root[data-theme="dark"] .mission-status.complete { border-color: #3d6047; background: #2e4935; color: #c4e8cc; }
+    :root[data-theme="dark"] .mission-row { border-color: var(--line); }
+    :root[data-theme="dark"] .mission-icon { background: #403a29; }
+    :root[data-theme="dark"] .mission-status { border-color: var(--line); background: var(--white); }
+    :root[data-theme="dark"] .streak-panel { border-color: #564d36; background: #2c291f; }
+    :root[data-theme="dark"] .streak-panel p { color: #d0c8b3; }
+    :root[data-theme="dark"] .streak-day span { background: #403a2b; }
+    :root[data-theme="dark"] .lesson-note { border-color: #84b590; background: #27382c; color: #d1e4d4; }
+    :root[data-theme="dark"] .visual-note { background: #393526; color: #e3dcc5; }
+    :root[data-theme="dark"] .visual-note span { color: #b3ad96; }
+    :root[data-theme="dark"] .answer-option:hover { border-color: #709b79; background: #29372d; }
+    :root[data-theme="dark"] .answer-option.selected { border-color: #8dbd97; background: #2e4935; }
+    :root[data-theme="dark"] .answer-option.correct { border-color: #72ac7d; background: #294434; }
+    :root[data-theme="dark"] .answer-option.incorrect { border-color: #c78375; background: #482e2b; }
+    :root[data-theme="dark"] .feedback.good { color: #a7dfb0; }
+    :root[data-theme="dark"] .feedback.bad { color: #f0a99b; }
+    :root[data-theme="dark"] .style-option { color: #c4cec6; }
+    :root[data-theme="dark"] .style-option.selected { background: #293d30; color: #c4e8cc; }
+    :root[data-theme="dark"] .empty-state { border-color: #526056; }
+    :root[data-theme="dark"] .curriculum-note { border-color: #3c4b40; background: #27342b; color: #d3e2d5; }
+    :root[data-theme="dark"] .review-callout { border-color: #534a35; background: #2b281f; }
+    :root[data-theme="dark"] .modal-mark,
+    :root[data-theme="dark"] .modal .primary-button { color: #17231b; }
+    :root[data-theme="gothic"] {
+      color-scheme: dark;
+      --ink: #f0e9f4;
+      --muted: #baaec4;
+      --paper: #17121b;
+      --white: #241c2b;
+      --line: #403348;
+      --green: #d2a7ed;
+      --green-light: #3a2a46;
+      --yellow: #e4c69f;
+      --shadow: 0 12px 35px rgb(0 0 0 / 28%);
+    }
+    :root[data-theme="gothic"] .sidebar,
+    :root[data-theme="gothic"] .top-chip,
+    :root[data-theme="gothic"] .icon-button,
+    :root[data-theme="gothic"] .day-dot,
+    :root[data-theme="gothic"] .subject-card,
+    :root[data-theme="gothic"] .panel,
+    :root[data-theme="gothic"] .topic-card,
+    :root[data-theme="gothic"] .activity-card,
+    :root[data-theme="gothic"] .answer-option,
+    :root[data-theme="gothic"] .secondary-button,
+    :root[data-theme="gothic"] .modal,
+    :root[data-theme="gothic"] .modal select,
+    :root[data-theme="gothic"] .style-option,
+    :root[data-theme="gothic"] .theme-option { background: var(--white); }
+    :root[data-theme="gothic"] .nav-label,
+    :root[data-theme="gothic"] .nav-item { color: #c9bbd3; }
+    :root[data-theme="gothic"] .nav-item:hover { background: #30243a; }
+    :root[data-theme="gothic"] .nav-item.active { background: var(--green-light); color: #ead8f4; }
+    :root[data-theme="gothic"] .hero { background: #382743; }
+    :root[data-theme="gothic"] .owl-orbit { background: #503a5d; }
+    :root[data-theme="gothic"] .owl-coach { border-color: #493553; background: #30243a; }
+    :root[data-theme="gothic"] .owl-coach-icon { background: #493553; }
+    :root[data-theme="gothic"] .owl-coach-copy p { color: #c9bbd3; }
+    :root[data-theme="gothic"] .theme-option.selected { background: #30243a; }
+    :root[data-theme="gothic"] .style-option,
+    :root[data-theme="gothic"] .theme-option { color: var(--ink); }
+    :root[data-theme="gothic"] .streak-panel { border-color: #554465; background: #30243a; }
+    :root[data-theme="gothic"] .streak-panel p { color: #d4c7dc; }
+    :root[data-theme="gothic"] .lesson-note,
+    :root[data-theme="gothic"] .curriculum-note { border-color: #51425c; background: #30243a; color: #e3d8e9; }
+    :root[data-theme="gothic"] .visual-note { background: #393044; color: #e5d7ed; }
+    :root[data-theme="gothic"] .answer-option:hover { border-color: #9e76b1; background: #30243a; }
+    :root[data-theme="gothic"] .answer-option.selected,
+    :root[data-theme="gothic"] .answer-option.correct { border-color: #b987d0; background: #3a2a46; }
+    :root[data-theme="gothic"] .answer-option.incorrect { border-color: #c78375; background: #482e35; }
+    :root[data-theme="gothic"] .style-option.selected { background: #3a2a46; color: #ead8f4; }
+    :root[data-theme="gothic"] .review-callout { border-color: #554465; background: #30243a; }
+    :root[data-theme="gothic"] .modal-mark,
+    :root[data-theme="gothic"] .modal .primary-button { color: #241c2b; }
+    :root[data-theme="sky"] {
+      --ink: #243d51;
+      --muted: #627b8c;
+      --paper: #edf7ff;
+      --white: #ffffff;
+      --line: #d8e7f0;
+      --green: #367ea9;
+      --green-light: #e2f1fa;
+      --yellow: #ffe29a;
+      --shadow: 0 12px 35px rgb(37 83 112 / 8%);
+    }
+    :root[data-theme="sky"] .hero { background: linear-gradient(120deg, #367ea9, #4a9cc2); }
+    :root[data-theme="sky"] .owl-orbit { background: #5799b8; }
+    :root[data-theme="sky"] .owl-coach { border-color: #d4e9f4; background: #e6f4fb; }
+    :root[data-theme="sky"] .owl-coach-icon { background: #d1eaf6; }
+    :root[data-theme="sky"] .theme-option.selected { background: #e6f4fb; }
+    :root[data-theme="sky"] .modal .primary-button { background: var(--green); }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .hidden { display: none !important; }
+    @media (max-width: 980px) {
+      .sidebar { width: 205px; }
+      .main { width: calc(100% - 205px); margin-left: 205px; padding-right: 28px; padding-left: 28px; }
+      .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 27px; }
+    }
+    @media (max-width: 680px) {
+      .sidebar { position: fixed; inset: auto 0 0; width: 100%; height: 66px; flex-direction: row; justify-content: center; padding: 5px 8px; border-top: 1px solid var(--line); border-right: 0; }
+      .brand, .nav-label, .sidebar-bottom { display: none; }
+      .nav-list { width: 100%; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+      .nav-item { flex-direction: column; justify-content: center; gap: 2px; padding: 5px 2px; font-size: 9px; text-align: center; }
+      .nav-icon { font-size: 17px; }
+      .main { width: 100%; margin-left: 0; padding: 0 18px 90px; }
+      .topbar { min-height: 64px; }
+      .welcome { align-items: flex-start; flex-direction: column; padding: 23px 0 17px; }
+      .week { width: 100%; justify-content: space-between; }
+      .hero { min-height: 205px; grid-template-columns: 1fr; padding: 24px; }
+      .hero-art { position: absolute; right: -25px; bottom: -12px; opacity: .25; }
+      .hero-copy { max-width: 330px; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .topic-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      .subject-card { min-height: 105px; padding: 12px; }
+      .modal { padding: 23px 20px; }
+      .top-chip { padding: 8px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="brand"><span class="brand-mark">✳</span> trilha</div>
+      <div class="nav-label">Aprender</div>
+      <nav class="nav-list" aria-label="Seções">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Início</button>
+        <button class="nav-item" data-view="subjects"><span class="nav-icon">▦</span>Matérias</button>
+        <button class="nav-item" data-view="journey"><span class="nav-icon">♧</span>Minha trilha</button>
+        <button class="nav-item" data-view="missions"><span class="nav-icon">✦</span>Missões</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="nav-label">Seu espaço</div>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">🌱</div>
+          <div><div class="profile-name" id="profile-name">Aprendiz</div><div class="profile-year" id="profile-year">Vamos começar!</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-chip"><span class="fire">♨</span><span id="streak-chip">0 dias</span></div>
+        <div class="top-chip">⭐ <span id="xp-chip">0 XP</span></div>
+        <button class="icon-button" id="feedback-button" aria-label="Enviar feedback" title="Enviar feedback">✉</button>
+        <button class="icon-button" id="theme-button" aria-label="Ativar modo escuro" title="Ativar modo escuro">☾</button>
+        <button class="icon-button" id="settings-button" aria-label="Editar preferências" title="Editar preferências">⚙</button>
+      </header>
+      <div id="page-content"></div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "trilha-aprendizagem-v1";
+      const subjects = [
+        { name: "Português", icon: "📚", tint: "#f7e9e4", topics: ["Interpretação de texto", "Classes de palavras", "Pontuação", "Produção de texto"] },
+        { name: "Matemática", icon: "➗", tint: "#e5edfa", topics: ["Frações", "Operações e cálculo", "Geometria", "Problemas do dia a dia"] },
+        { name: "Ciências", icon: "🪴", tint: "#e7f2e7", topics: ["Corpo humano", "Ecossistemas", "Matéria e energia", "Planeta Terra"] },
+        { name: "Geografia", icon: "🌎", tint: "#e5f1ef", topics: ["Mapas e orientação", "Paisagens", "Clima e vegetação", "Brasil e suas regiões"] },
+        { name: "História", icon: "🏺", tint: "#f5ebd9", topics: ["Fontes históricas", "Povos antigos", "Brasil: passado e presente", "Linha do tempo"] },
+        { name: "Inglês", icon: "💬", tint: "#f0e8f7", topics: ["Saudações e apresentações", "Vocabulário do cotidiano", "Cores e números", "Leitura em inglês"] },
+        { name: "Artes", icon: "🎨", tint: "#f8e6ed", topics: ["Cores e formas", "Arte brasileira", "Música e ritmo", "Desenho e imaginação"] },
+        { name: "Educação Física", icon: "⚽", tint: "#f6edda", topics: ["Esportes e regras", "Corpo em movimento", "Jogos e brincadeiras", "Saúde e bem-estar"] }
+      ];
+      const curriculumBands = [
+        {
+          key: "early", label: "1º ao 3º ano do Ensino Fundamental",
+          note: "Foco em alfabetização, exploração e construção de conceitos básicos. A sequência e o ritmo podem variar conforme a rede e a turma.",
+          subjects: {
+            "Português": { topics: ["Oralidade e escuta", "Sistema de escrita e leitura", "Contos, poemas e pequenos textos", "Escrita de palavras e frases"], focus: "Relacionar sons e letras, ler e compreender textos curtos, conversar e produzir escritas com apoio." },
+            "Matemática": { topics: ["Números e contagem", "Adição e subtração", "Formas e localização", "Medidas e dados do cotidiano"], focus: "Usar números em situações reais, resolver problemas, reconhecer formas e comparar medidas." },
+            "Ciências": { topics: ["Corpo, saúde e sentidos", "Materiais e objetos", "Seres vivos e ambiente", "Sol, Terra e observação do céu"], focus: "Observar, comparar e fazer perguntas sobre o corpo, os materiais, os seres vivos e o ambiente." },
+            "Geografia": { topics: ["Casa, escola e comunidade", "Paisagens e lugares", "Representações e trajetos", "Natureza e vida cotidiana"], focus: "Reconhecer os lugares de vivência, descrever paisagens e representar trajetos simples." },
+            "História": { topics: ["Memórias pessoais e familiares", "Fontes e registros", "Mudanças e permanências", "Comunidade e modos de viver"], focus: "Investigar lembranças e registros, percebendo diferentes experiências e mudanças no tempo." },
+            "Inglês": { topics: ["Saudações e apresentações", "Cores, números e objetos", "Canções e histórias curtas", "Palavras do cotidiano"], focus: "Conteúdo complementar: a BNCC do Ensino Fundamental prevê Língua Inglesa a partir do 6º ano; a oferta anterior depende da escola ou da rede." },
+            "Artes": { topics: ["Linhas, formas e cores", "Sons e ritmos", "Corpo, movimento e cena", "Criação e apreciação"], focus: "Experimentar e apreciar artes visuais, música, dança e teatro, respeitando repertórios culturais diversos." },
+            "Educação Física": { topics: ["Brincadeiras e jogos", "Movimentos e coordenação", "Danças e expressões", "Cuidado com o corpo"], focus: "Experimentar jogos e movimentos com segurança, respeito às regras e participação de todos." }
+          }
+        },
+        {
+          key: "middle", label: "4º ao 6º ano do Ensino Fundamental",
+          note: "Faixa de transição: o 6º ano inicia um novo ciclo de habilidades em várias áreas. O plano abaixo reúne temas comuns e deve ser ajustado ao currículo local.",
+          subjects: {
+            "Português": { topics: ["Gêneros e intenção comunicativa", "Compreensão e inferência", "Gramática em uso", "Planejamento e revisão de textos"], focus: "Ler diferentes gêneros, localizar informações e inferir sentidos, refletindo sobre recursos linguísticos e revisando a própria escrita." },
+            "Matemática": { topics: ["Operações e resolução de problemas", "Frações e números decimais", "Geometria e medidas", "Tabelas, gráficos e pesquisas"], focus: "Resolver problemas com números naturais, racionais e medidas, explicando estratégias e interpretando dados." },
+            "Ciências": { topics: ["Vida, ambiente e ecossistemas", "Corpo humano e saúde", "Matéria e transformações", "Terra, Sol e universo"], focus: "Relacionar observações e evidências a ideias sobre os seres vivos, o corpo, os materiais e os fenômenos naturais." },
+            "Geografia": { topics: ["Mapas, escala e orientação", "Paisagens e relações sociedade-natureza", "População e diversidade", "Território brasileiro"], focus: "Ler representações cartográficas e analisar como sociedade, natureza, população e território se relacionam." },
+            "História": { topics: ["Fontes e tempo histórico", "Sociedades antigas e medievais", "Encontros e conflitos entre povos", "Histórias do Brasil"], focus: "Comparar fontes e formas de organização social, contextualizando mudanças sem tratar culturas como iguais ou isoladas." },
+            "Inglês": { topics: ["Identidade e apresentações", "Rotina e vocabulário", "Leitura de gêneros familiares", "Interação oral e escrita"], focus: "A partir do 6º ano, compreender e produzir textos em inglês para situações de interação, considerando contexto e interlocutores." },
+            "Artes": { topics: ["Artes visuais e cultura", "Música: escuta e criação", "Dança e movimento", "Teatro e expressão"], focus: "Criar, apreciar e contextualizar práticas das linguagens artísticas, conhecendo produções de diferentes grupos e épocas." },
+            "Educação Física": { topics: ["Jogos e esportes", "Ginásticas e práticas corporais", "Danças e lutas", "Corpo, saúde e participação"], focus: "Conhecer práticas corporais e seus sentidos culturais, participar com segurança e refletir sobre inclusão e respeito." }
+          }
+        },
+        {
+          key: "upper", label: "7º ao 9º ano / Ensino Médio",
+          note: "No Ensino Fundamental, as habilidades variam por ano ou bloco. No Ensino Médio, muitas habilidades da BNCC são comuns às três séries; a sequência abaixo é uma proposta, pois a distribuição anual depende da rede.",
+          subjects: {
+            "Português": { topics: ["Leitura crítica e argumentação", "Literatura e repertórios", "Mídia, informação e linguagem", "Produção e edição de textos"], focus: "Analisar textos, discursos e obras literárias em seus contextos, avaliar informação e construir argumentos com evidências." },
+            "Matemática": { topics: ["Proporcionalidade e álgebra", "Equações, funções e padrões", "Geometria e relações métricas", "Estatística, probabilidade e finanças"], focus: "Modelar situações, justificar procedimentos e interpretar relações algébricas, geométricas e estatísticas." },
+            "Ciências": { topics: ["Matéria, energia e tecnologias", "Vida, evolução e ecologia", "Corpo, saúde e reprodução", "Terra, espaço e sustentabilidade"], focus: "Investigar fenômenos com evidências e modelos, relacionando ciência, tecnologia, saúde, ambiente e sociedade." },
+            "Geografia": { topics: ["Globalização e redes", "População, cidade e campo", "Território, poder e economia", "Ambiente e mudanças climáticas"], focus: "Analisar escalas, fluxos, desigualdades e relações de poder que organizam os territórios e transformam o ambiente." },
+            "História": { topics: ["Poder, cultura e diferentes sociedades", "Colonização e formação do Brasil", "Cidadania e transformações sociais", "Mundo contemporâneo e direitos"], focus: "Interpretar processos históricos por meio de fontes diversas, reconhecendo conflitos, continuidades e diferentes perspectivas." },
+            "Inglês": { topics: ["Comunicação em contextos diversos", "Textos, mídias e cultura", "Estratégias de leitura e vocabulário", "Argumentação e produção multimodal"], focus: "Usar o inglês para ampliar repertórios, participar de interações e interpretar textos e discursos em contextos interculturais." },
+            "Artes": { topics: ["Criação em diferentes linguagens", "Arte, identidade e território", "Análise de obras e contextos", "Projetos e processos artísticos"], focus: "Investigar, criar e compartilhar produções em artes visuais, dança, música e teatro, relacionando forma, contexto e significado." },
+            "Educação Física": { topics: ["Esportes e estratégias", "Danças, lutas e ginásticas", "Práticas corporais de aventura", "Lazer, saúde e autonomia"], focus: "Analisar e vivenciar práticas corporais como fenômenos culturais, com autonomia, segurança e respeito às diferenças." }
+          }
+        }
+      ];
+      function getCurriculumBand() {
+        if (isHighSchool()) return curriculumBands[2];
+        const year = Number.parseInt(state.year, 10);
+        return curriculumBands[year <= 3 ? 0 : year <= 6 ? 1 : 2];
+      }
+      function getCurriculumBandLabel() {
+        if (isHighSchool()) return "Ensino Médio · sequência sugerida";
+        const year = Number.parseInt(state.year, 10);
+        if (year <= 3) return "1º ao 3º ano do Ensino Fundamental";
+        if (year <= 6) return "4º ao 6º ano do Ensino Fundamental";
+        if (year <= 9) return "7º ao 9º ano do Ensino Fundamental";
+        return "Ensino Médio · sequência sugerida";
+      }
+      const modes = {
+        visual: { label: "Visual", icon: "🎨" },
+        quiz: { label: "Desafios", icon: "🧩" },
+        reading: { label: "Leitura", icon: "📖" }
+      };
+      const practicePrompts = {
+        "Português": topic => `Escolha um texto curto e encontre um exemplo de “${topic}”. Explique como isso ajuda a entender ou construir o texto.`,
+        "Matemática": topic => `Crie uma situação do cotidiano que use “${topic}”. Registre os passos e confira se sua resposta faz sentido.`,
+        "Ciências": topic => `Faça uma observação ou pesquisa segura sobre “${topic}”. Escreva uma pergunta, o que você descobriu e como chegou a essa conclusão.`,
+        "Geografia": topic => `Relacione “${topic}” com um lugar conhecido. Use um mapa, desenho ou legenda para mostrar sua ideia.`,
+        "História": topic => `Escolha uma fonte confiável relacionada a “${topic}”. Anote quem a produziu, quando e que perspectiva ela mostra.`,
+        "Inglês": topic => `Escreva ou pratique em voz alta duas frases em inglês relacionadas a “${topic}”. Depois, explique o vocabulário que usou.`,
+        "Artes": topic => `Crie um esboço, ritmo, movimento ou cena inspirada em “${topic}”. Dê um título e conte o que quis expressar.`,
+        "Educação Física": topic => `Planeje uma forma segura e inclusiva de explorar “${topic}”. Respeite os limites do seu corpo e peça orientação a um adulto quando necessário.`
+      };
+      const questions = {
+        "Português": [
+          { prompt: "Qual sinal usamos no final de uma pergunta?", choices: ["Ponto final (.)", "Ponto de interrogação (?)", "Vírgula (,)"], answer: 1, explain: "O ponto de interrogação aparece no final de perguntas.", lesson: "A pontuação ajuda a mostrar como uma frase deve ser lida. Perguntas costumam terminar com ?." },
+          { prompt: "Na frase “As crianças brincaram no parque”, quem praticou a ação?", choices: ["As crianças", "Brincaram", "No parque"], answer: 0, explain: "“As crianças” é o sujeito: quem praticou a ação de brincar.", lesson: "O sujeito indica de quem ou do que estamos falando. O verbo mostra a ação ou estado." },
+          { prompt: "Uma personagem diz “Estou congelando!” num dia frio. O que essa fala sugere?", choices: ["Que a personagem está com muito frio", "Que a personagem virou gelo", "Que a personagem está em outro planeta"], answer: 0, explain: "A fala é uma expressão: a personagem quer dizer que está sentindo muito frio.", lesson: "Para interpretar um texto, observe o contexto e o sentido das palavras — nem sempre elas são usadas ao pé da letra." }
+        ],
+        "Matemática": [
+          { prompt: "Quanto é 3 × 4?", choices: ["7", "12", "14"], answer: 1, explain: "3 grupos de 4 formam 12!", lesson: "Multiplicar é somar grupos iguais. Por exemplo: 3 × 4 é o mesmo que 4 + 4 + 4." },
+          { prompt: "Uma pizza foi dividida em 4 fatias iguais. Você comeu 1. Que fração sobrou?", choices: ["1/4", "2/4", "3/4"], answer: 2, explain: "Três das quatro fatias continuam na pizza: 3/4.", lesson: "Uma fração representa partes iguais de um todo. O número de baixo indica em quantas partes o todo foi dividido." },
+          { prompt: "Se 2x + 3 = 11, qual é o valor de x?", choices: ["3", "4", "7"], answer: 1, explain: "Subtraindo 3 dos dois lados, 2x = 8; então x = 4.", lesson: "Para resolver uma equação, faça operações inversas nos dois lados para isolar a incógnita." }
+        ],
+        "Ciências": [
+          { prompt: "Qual parte da planta costuma absorver água do solo?", choices: ["A raiz", "A flor", "O fruto"], answer: 0, explain: "As raízes absorvem água e sais minerais do solo.", lesson: "A raiz ajuda a fixar a planta no solo e absorve água e sais minerais." },
+          { prompt: "Em uma cadeia alimentar, de onde vem a energia que as plantas usam para crescer?", choices: ["Do Sol", "Da Lua", "Das rochas"], answer: 0, explain: "As plantas usam a energia da luz solar para produzir seu alimento.", lesson: "Na fotossíntese, plantas usam luz, água e gás carbônico para produzir açúcares e liberar oxigênio." },
+          { prompt: "Durante a fotossíntese, qual gás as plantas absorvem do ar?", choices: ["Oxigênio", "Gás carbônico", "Hidrogênio"], answer: 1, explain: "As plantas absorvem gás carbônico e usam sua energia na fotossíntese.", lesson: "Na fotossíntese, a planta transforma água e gás carbônico em açúcares com energia da luz." }
+        ],
+        "Geografia": [
+          { prompt: "O que usamos para descobrir onde fica o norte?", choices: ["Uma bússola", "Um termômetro", "Uma régua"], answer: 0, explain: "A bússola ajuda a identificar os pontos cardeais.", lesson: "Os pontos cardeais — norte, sul, leste e oeste — ajudam a encontrar direções." },
+          { prompt: "Em qual continente fica o Brasil?", choices: ["América do Sul", "África", "Europa"], answer: 0, explain: "O Brasil está localizado na América do Sul.", lesson: "O Brasil ocupa grande parte da porção oriental da América do Sul e faz fronteira com quase todos os países vizinhos." },
+          { prompt: "Qual linha imaginária divide a Terra em hemisférios Norte e Sul?", choices: ["Linha do Equador", "Meridiano de Greenwich", "Trópico de Capricórnio"], answer: 0, explain: "A Linha do Equador divide a Terra nos hemisférios Norte e Sul.", lesson: "Paralelos e meridianos são linhas imaginárias que ajudam a localizar lugares usando latitude e longitude." }
+        ],
+        "História": [
+          { prompt: "Qual destas opções pode ser uma fonte histórica?", choices: ["Uma fotografia antiga", "Uma previsão do tempo", "Uma conta de multiplicação"], answer: 0, explain: "Fotografias ajudam a conhecer e estudar o passado.", lesson: "Objetos, fotos, cartas e relatos podem ser fontes que ajudam a investigar o passado." },
+          { prompt: "Uma carta escrita há cem anos é um exemplo de qual tipo de fonte?", choices: ["Fonte escrita", "Fonte sonora", "Fonte natural"], answer: 0, explain: "A carta é uma fonte escrita produzida no período que está sendo estudado.", lesson: "Fontes históricas podem ser escritas, orais, visuais ou materiais. Cada uma oferece pistas diferentes." },
+          { prompt: "Por que historiadores comparam diferentes fontes sobre o mesmo acontecimento?", choices: ["Para analisar perspectivas e reunir evidências", "Para escolher a fonte mais bonita", "Para evitar fazer perguntas"], answer: 0, explain: "Comparar fontes ajuda a reconhecer perspectivas e construir uma interpretação mais cuidadosa.", lesson: "Fontes podem apresentar pontos de vista diferentes. Contextualizar e comparar evidências ajuda a interpretar o passado." }
+        ],
+        "Inglês": [
+          { prompt: "O que significa a palavra “apple” em inglês?", choices: ["Banana", "Maçã", "Laranja"], answer: 1, explain: "“Apple” significa maçã em inglês.", lesson: "“Apple” quer dizer maçã. Dica: tente associar palavras novas a imagens e situações." },
+          { prompt: "Alguém diz “Good morning!”. Qual resposta combina?", choices: ["Good morning!", "Good night!", "Goodbye!"], answer: 0, explain: "“Good morning!” é uma saudação usada pela manhã.", lesson: "Saudações mudam de acordo com o momento: “Good morning” pela manhã, “Good evening” à noite." },
+          { prompt: "Complete a frase: “Yesterday, I ___ to school.”", choices: ["go", "went", "going"], answer: 1, explain: "“Went” é o passado do verbo irregular “go”.", lesson: "Em inglês, muitos verbos formam o passado com -ed, mas alguns são irregulares — como go/went." }
+        ],
+        "Artes": [
+          { prompt: "Quais são as três cores primárias tradicionais?", choices: ["Verde, roxo e laranja", "Azul, vermelho e amarelo", "Rosa, cinza e marrom"], answer: 1, explain: "Azul, vermelho e amarelo são as cores primárias tradicionais.", lesson: "Nas artes, azul, vermelho e amarelo são cores primárias: misturadas, podem criar muitas outras cores." },
+          { prompt: "Quais cores são chamadas de quentes?", choices: ["Vermelho, laranja e amarelo", "Azul, verde e violeta", "Preto, branco e cinza"], answer: 0, explain: "Vermelho, laranja e amarelo costumam ser associados ao calor.", lesson: "Cores quentes, como vermelho, laranja e amarelo, podem transmitir sensação de energia e calor." },
+          { prompt: "Em um desenho com perspectiva, para onde parecem convergir linhas paralelas?", choices: ["Para um ponto de fuga", "Para a borda do papel", "Para uma paleta de cores"], answer: 0, explain: "Na perspectiva, linhas paralelas parecem convergir para um ponto de fuga.", lesson: "A perspectiva cria sensação de profundidade em uma superfície plana. O ponto de fuga organiza essa ilusão." }
+        ],
+        "Educação Física": [
+          { prompt: "Por que é importante se preparar antes de uma atividade física?", choices: ["Para preparar o corpo para o movimento", "Para substituir a água", "Para evitar qualquer esforço"], answer: 0, explain: "O aquecimento e a mobilidade ajudam a preparar o corpo para se movimentar.", lesson: "Movimentar-se gradualmente antes de uma atividade ajuda o corpo a se preparar. Hidrate-se e respeite seus limites." },
+          { prompt: "Qual destas atividades trabalha a resistência cardiorrespiratória?", choices: ["Caminhada contínua", "Ficar sentado", "Desenhar"], answer: 0, explain: "Caminhar por um período contínuo pode trabalhar a resistência cardiorrespiratória.", lesson: "Atividades aeróbicas, como caminhar, podem fortalecer a resistência. O ritmo deve respeitar cada pessoa." },
+          { prompt: "O que é importante fazer ao sentir dor forte durante um exercício?", choices: ["Parar e avisar um adulto ou profissional", "Continuar sem contar a ninguém", "Aumentar a intensidade"], answer: 0, explain: "Parar e pedir orientação ajuda a cuidar da saúde e evitar que a situação piore.", lesson: "Atividade física deve respeitar os limites de cada corpo. Dor forte é um sinal para parar e pedir ajuda." }
+        ]
+      };
+      const dayNames = ["D", "S", "T", "Q", "Q", "S", "S"];
+      const dateKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      const today = () => dateKey(new Date());
+      const yesterday = () => {
+        const date = new Date();
+        date.setDate(date.getDate() - 1);
+        return dateKey(date);
+      };
+      const readState = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { name: "", year: "", mode: "quiz", theme: "light", streak: 0, lastVisit: "", xp: 0, completed: [], reviewSchedule: {}, attempts: {}, feedback: [] };
+          const saved = JSON.parse(raw);
+          return {
+            name: typeof saved.name === "string" ? saved.name : "",
+            year: typeof saved.year === "string" ? saved.year : "",
+            mode: modes[saved.mode] ? saved.mode : "quiz",
+            theme: ["light", "dark", "gothic", "sky"].includes(saved.theme) ? saved.theme : "light",
+            streak: Number.isInteger(saved.streak) && saved.streak >= 0 ? saved.streak : 0,
+            lastVisit: typeof saved.lastVisit === "string" ? saved.lastVisit : "",
+            xp: Number.isInteger(saved.xp) && saved.xp >= 0 ? saved.xp : 0,
+            completed: Array.isArray(saved.completed) ? saved.completed.filter(item => typeof item === "string") : [],
+            reviewSchedule: saved.reviewSchedule && typeof saved.reviewSchedule === "object" && !Array.isArray(saved.reviewSchedule) ? saved.reviewSchedule : {},
+            attempts: saved.attempts && typeof saved.attempts === "object" && !Array.isArray(saved.attempts) ? saved.attempts : {},
+            feedback: Array.isArray(saved.feedback) ? saved.feedback.filter(item => item && typeof item.message === "string" && typeof item.category === "string").slice(0, 30) : []
+          };
+        } catch (error) {
+          console.error("Não foi possível carregar seu progresso salvo.", error);
+          return { name: "", year: "", mode: "quiz", theme: "light", streak: 0, lastVisit: "", xp: 0, completed: [], reviewSchedule: {}, attempts: {}, feedback: [] };
+        }
+      };
+      let state = readState();
+      let currentView = "home";
+      let selectedSubject = null;
+      let selectedTopic = "";
+      let selectedAnswer = null;
+      let activityCorrect = false;
+      let owlTipIndex = 0;
+      const owlTips = [
+        "Uma boa trilha começa com curiosidade. Escolha um assunto que desperte uma pergunta.",
+        "Aprender em pequenas etapas ajuda a lembrar. Faça uma pausa quando precisar.",
+        "Errar faz parte da descoberta: use a explicação para tentar de outro jeito.",
+        "Conte com suas palavras o que aprendeu. Ensinar é uma ótima forma de revisar."
+      ];
+      let toastTimer;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (error) {
+          console.error("Não foi possível salvar seu progresso neste navegador.", error);
+          showToast("Não foi possível salvar seu progresso neste navegador.");
+          return false;
+        }
+      }
+
+      function dueReviews() {
+        return Object.entries(state.reviewSchedule)
+          .filter(([, review]) => review && typeof review.due === "string" && review.due <= today())
+          .map(([key, review]) => ({ key, due: review.due }));
+      }
+
+      function addDays(dateString, days) {
+        const [year, month, day] = dateString.split("-").map(Number);
+        const date = new Date(year, month - 1, day);
+        date.setDate(date.getDate() + days);
+        return dateKey(date);
+      }
+
+      if (state.lastVisit !== today()) {
+        state.streak = state.lastVisit === yesterday() ? state.streak + 1 : 1;
+        state.lastVisit = today();
+        saveState();
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[character]);
+      }
+
+      function yearLabel(value = state.year) {
+        if (!value) return "Escolha sua série";
+        return value.endsWith("º EM") ? value : `${value}º ano`;
+      }
+
+      function isHighSchool() {
+        return state.year.endsWith(" EM");
+      }
+
+      function updateHeader() {
+        document.documentElement.dataset.theme = state.theme;
+        const themeButton = document.getElementById("theme-button");
+        const isDark = state.theme === "dark" || state.theme === "gothic";
+        themeButton.textContent = isDark ? "☀" : "☾";
+        themeButton.setAttribute("aria-label", isDark ? "Ativar modo claro" : "Ativar modo escuro");
+        themeButton.title = isDark ? "Ativar modo claro" : "Ativar modo escuro";
+        document.querySelector('meta[name="theme-color"]').content = {
+          light: "#f7f6f2", dark: "#141b17", gothic: "#17121b", sky: "#edf7ff"
+        }[state.theme];
+        document.getElementById("profile-name").textContent = state.name || "Aprendiz";
+        document.getElementById("profile-year").textContent = state.year ? yearLabel() : "Vamos começar!";
+        document.getElementById("streak-chip").textContent = `${state.streak} ${state.streak === 1 ? "dia" : "dias"}`;
+        document.getElementById("xp-chip").textContent = `${state.xp} XP`;
+      }
+
+      function setNavigation(view) {
+        document.querySelectorAll(".nav-item").forEach(button => {
+          button.classList.toggle("active", button.dataset.view === view);
+        });
+      }
+
+      function subjectCard(subject) {
+        const topics = getCurriculumBand().subjects[subject.name].topics;
+        const done = topics.filter(topic => state.completed.includes(`${subject.name}|${topic}`)).length;
+        return `<button class="subject-card" data-subject="${escapeHtml(subject.name)}" style="--subject-tint:${subject.tint}">
+          <span class="subject-emoji" aria-hidden="true">${subject.icon}</span>
+          <span><span class="subject-name">${escapeHtml(subject.name)}</span><span class="subject-meta">${done}/${topics.length} assuntos concluídos</span></span>
+        </button>`;
+      }
+
+      function renderHome() {
+        const now = new Date();
+        const mondayOffset = (now.getDay() + 6) % 7;
+        const weekDays = Array.from({ length: 7 }, (_, index) => {
+          const date = new Date(now);
+          date.setDate(now.getDate() - mondayOffset + index);
+          const isToday = date.toDateString() === now.toDateString();
+          const isPast = date < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const daysAgo = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(date.getFullYear(), date.getMonth(), date.getDate())) / 86400000);
+          const didStudy = isPast && daysAgo < state.streak;
+          return `<div class="day ${isToday ? "today" : ""} ${didStudy && !isToday ? "done" : ""}"><span class="day-dot">${didStudy || isToday ? "✓" : date.getDate()}</span><span>${dayNames[date.getDay()]}</span></div>`;
+        }).join("");
+        const subjectsHtml = subjects.map(subjectCard).join("");
+        const reviews = dueReviews();
+        const nextReview = reviews[0];
+        const [reviewSubject, reviewTopic] = nextReview ? nextReview.key.split("|") : [];
+        const missions = [
+          { icon: "🎯", title: "Uma missão para começar", detail: "Responda um desafio da matéria que escolher", done: state.completed.length > 0 },
+          { icon: "🧭", title: "Explore um novo assunto", detail: "Escolha um tópico e siga sua curiosidade", done: state.completed.length > 1 },
+          { icon: "⚡", title: "Ganhe seus primeiros 10 XP", detail: "Cada missão concluída soma pontos", done: state.xp >= 10 }
+        ];
+        return `<section class="welcome">
+          <div><div class="eyebrow">${new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" }).format(now)}</div>
+          <h1>Oi${state.name ? `, ${escapeHtml(state.name)}` : ""}! 👋</h1>
+          <p class="subtitle">Um passo de cada vez. O que vamos descobrir hoje?</p></div>
+          <div class="week" aria-label="Sua semana de estudos">${weekDays}</div>
+        </section>
+        <section class="hero">
+          <div class="hero-copy"><div class="eyebrow">Sua próxima descoberta</div>
+            <h2>Aprender pode ser uma aventura.</h2>
+            <p>Escolha uma matéria, encontre um assunto que desperte sua curiosidade e comece no seu ritmo.</p>
+            <button class="primary-button" data-action="start">Começar uma missão <span aria-hidden="true">→</span></button>
+          </div><div class="hero-art"><div class="owl-orbit"><span aria-hidden="true">🦉</span><b class="sparkle one">✦</b><b class="sparkle two">✧</b><span class="owl-caption">Prof. Olívia</span></div></div>
+        </section>
+        <section class="owl-coach" aria-label="Dica da professora coruja">
+          <div class="owl-coach-icon" aria-hidden="true">🦉</div>
+          <div class="owl-coach-copy"><strong>Professora Olívia</strong><p id="owl-tip" aria-live="polite">${owlTips[owlTipIndex]}</p></div>
+          <button class="text-button" type="button" data-action="owl-tip">Outra dica ↻</button>
+        </section>
+        <div class="section-heading"><div><h2>Suas matérias</h2><p>Aprenda um pouco de tudo, do seu jeito.</p></div><button class="text-button" data-view="subjects">Ver todas →</button></div>
+        <section class="subject-grid" aria-label="Matérias">${subjectsHtml}</section>
+        <div class="section-heading"><div><h2>Seu progresso</h2><p>Pequenos passos também contam.</p></div></div>
+        <section class="lower-grid">
+          <div class="panel"><h3>Missões de hoje</h3><p class="panel-subtitle">Complete no seu tempo, sem pressão.</p>
+            ${missions.map(mission => `<div class="mission-row"><span class="mission-icon">${mission.icon}</span><div class="mission-text"><div class="mission-title">${mission.title}</div><div class="mission-detail">${mission.detail}</div></div><span class="mission-status ${mission.done ? "complete" : ""}" aria-label="${mission.done ? "Concluída" : "Pendente"}">${mission.done ? "✓" : ""}</span></div>`).join("")}
+          </div>
+          <div class="panel streak-panel"><div class="streak-top"><h3>Sua trilha diária</h3><span aria-hidden="true">🔥</span></div>
+            <div class="streak-big">${state.streak} <span>${state.streak === 1 ? "dia" : "dias"}</span></div>
+            <p>${state.streak > 1 ? "Que legal! Você está criando um hábito de aprender." : "Volte amanhã para continuar sua trilha de aprendizagem."}</p>
+            <div class="streak-days">${dayNames.map((day, index) => `<div class="streak-day ${index === (now.getDay() + 6) % 7 ? "active" : ""}"><span>${index === (now.getDay() + 6) % 7 ? "✓" : "·"}</span>${day}</div>`).join("")}</div>
+          </div>
+        </section>
+        <section class="review-callout">
+          <div><strong>${reviews.length ? `Revisão espaçada · ${reviews.length} assunto${reviews.length === 1 ? "" : "s"}` : "Revisão espaçada"}</strong>
+            <p>${reviews.length ? `Retome ${escapeHtml(reviewTopic)} para ajudar a fixar o que aprendeu.` : "Ao concluir uma missão, ela volta para revisão em alguns dias."}</p></div>
+          ${reviews.length ? `<button class="primary-button" data-action="review" data-subject="${escapeHtml(reviewSubject)}" data-topic="${escapeHtml(reviewTopic)}">Revisar agora</button>` : ""}
+        </section>`;
+      }
+
+      function renderSubjects() {
+        return `<section class="view-title"><div class="eyebrow">Seu mapa de descobertas</div><h1>Escolha uma matéria</h1><p class="subtitle">Cada matéria tem assuntos para explorar e missões para experimentar.</p></section>
+          <section class="subject-grid" aria-label="Todas as matérias">${subjects.map(subjectCard).join("")}</section>`;
+      }
+
+      function renderJourney() {
+        const items = state.completed.map(key => {
+          const [subjectName, topic] = key.split("|");
+          const subject = subjects.find(item => item.name === subjectName);
+          return `<div class="topic-card"><span class="topic-num">${subject ? subject.icon : "✓"}</span><span><strong>${escapeHtml(topic || subjectName)}</strong><small>${escapeHtml(subjectName)} · missão concluída</small></span></div>`;
+        });
+        const missionCount = state.completed.length === 1 ? "1 missão concluída" : `${state.completed.length} missões concluídas`;
+        return `<section class="view-title"><div class="eyebrow">Seu caminho, suas conquistas</div><h1>Minha trilha</h1><p class="subtitle">${state.xp} XP acumulados · ${missionCount}</p></section>
+          ${items.length ? `<section class="topic-list">${items.join("")}</section>` : `<div class="empty-state">Sua trilha começa com uma descoberta. Escolha uma matéria e complete sua primeira missão!<br><br><button class="primary-button" data-view="subjects">Explorar matérias →</button></div>`}`;
+      }
+
+      function renderMissions() {
+        const allMissions = subjects.map(subject => {
+          const done = state.completed.some(item => item.startsWith(`${subject.name}|`));
+          return `<button class="topic-card" data-subject="${escapeHtml(subject.name)}"><span class="topic-num">${subject.icon}</span><span><strong>${done ? "Revisitar" : "Missão"}: ${escapeHtml(subject.name)}</strong><small>${done ? "Pratique mais uma vez e reforce o que aprendeu" : `Um desafio rápido para aprender ${subject.name.toLowerCase()}`}</small></span><span aria-hidden="true">${done ? "↻" : "→"}</span></button>`;
+        });
+        return `<section class="view-title"><div class="eyebrow">Aprender fazendo</div><h1>Missões</h1><p class="subtitle">Desafios curtinhos, variados e feitos para aprender brincando.</p></section><section class="topic-list">${allMissions.join("")}</section>`;
+      }
+
+      function renderTopics(subjectName) {
+        const subject = subjects.find(item => item.name === subjectName);
+        if (!subject) return renderSubjects();
+        const band = getCurriculumBand();
+        const bandLabel = getCurriculumBandLabel();
+        const course = band.subjects[subjectName];
+        const doneCount = course.topics.filter(topic => state.completed.includes(`${subjectName}|${topic}`)).length;
+        const progress = Math.round(doneCount / course.topics.length * 100);
+        return `<section class="view-title"><button class="text-button" data-view="subjects">← Todas as matérias</button><div class="eyebrow">${subject.icon} ${escapeHtml(subject.name)}</div><h1>O que você quer aprender?</h1><p class="subtitle">Escolha um assunto específico para começar sua missão.</p></section>
+          <div class="curriculum-note"><strong>Foco curricular · ${escapeHtml(bandLabel)}</strong><p>${escapeHtml(course.focus)}</p><small>Referência: BNCC. A rede de ensino pode organizar ou complementar estes temas.</small></div>
+          ${subjectName === "Inglês" && !isHighSchool() && Number.parseInt(state.year, 10) < 6 ? `<div class="curriculum-note"><strong>Observação sobre Inglês</strong><p>A BNCC prevê o componente de Língua Inglesa no Ensino Fundamental a partir do 6º ano. Para anos anteriores, a oferta depende do currículo da escola ou da rede.</p></div>` : ""}
+          <div class="course-progress"><span>${doneCount}/${course.topics.length} aulas · ${progress}%</span><div class="progress-track"><span style="width:${progress}%"></span></div></div>
+          <section class="topic-list">${course.topics.map((topic, index) => {
+            const done = state.completed.includes(`${subject.name}|${topic}`);
+            return `<button class="topic-card" data-topic="${escapeHtml(topic)}" data-subject="${escapeHtml(subject.name)}"><span class="topic-num">${done ? "✓" : String(index + 1).padStart(2, "0")}</span><span><strong>${escapeHtml(topic)}</strong><small>${done ? "Concluída · revisar quando desejar" : state.mode === "visual" ? "Aprenda com exemplos visuais" : state.mode === "reading" ? "Leia, descubra e pratique" : "Lição, desafio e feedback imediato"}</small></span><span aria-hidden="true">→</span></button>`;
+          }).join("")}</section>`;
+      }
+
+      function renderActivity(subjectName, topic) {
+        const subject = subjects.find(item => item.name === subjectName);
+        const band = getCurriculumBand();
+        const course = band.subjects[subjectName];
+        const year = Number.parseInt(state.year, 10);
+        const stage = isHighSchool() ? 2 : year <= 3 ? 0 : year <= 6 ? 1 : 2;
+        const stageLabel = isHighSchool() ? "Ensino Médio" : ["1º ao 3º ano", "4º ao 6º ano", "7º ao 9º ano"][stage];
+        const question = questions[subjectName]?.[Math.min(stage, 2)];
+        if (!subject || !course || !question || !practicePrompts[subjectName]) return `<div class="empty-state">Não encontramos essa missão. Volte às matérias e escolha outra.</div>`;
+        const mode = modes[state.mode];
+        const choices = question.choices.map((choice, index) => `<button class="answer-option ${selectedAnswer === index ? "selected" : ""}" data-answer="${index}">${String.fromCharCode(65 + index)}. ${escapeHtml(choice)}</button>`).join("");
+        const lesson = `${course.focus} Assunto escolhido: ${topic}.`;
+        const topicKey = `${subjectName}|${topic}`;
+        const attempts = Number.isInteger(state.attempts[topicKey]) ? state.attempts[topicKey] : 0;
+        const practice = practicePrompts[subjectName](topic);
+        const learningAid = state.mode === "reading"
+          ? `<p class="lesson-note">${escapeHtml(lesson)} ${escapeHtml(question.lesson)}</p>`
+          : state.mode === "visual"
+            ? `<div class="visual-note" aria-label="Resumo visual">${subject.icon}<span aria-hidden="true">→</span><strong>${escapeHtml(lesson)} ${escapeHtml(question.lesson)}</strong></div>`
+            : `<p class="lesson-note"><strong>Antes do desafio:</strong> ${escapeHtml(question.lesson)}</p>`;
+        return `<section class="view-title"><button class="text-button" data-subject="${escapeHtml(subjectName)}">← ${escapeHtml(subjectName)}</button></section>
+          <section class="activity-card">
+            <div class="activity-top"><span>${subject.icon} ${escapeHtml(subjectName)} · ${escapeHtml(topic)}</span><span>${mode.icon} ${mode.label} · ${stageLabel} · ${attempts} tentativa${attempts === 1 ? "" : "s"}</span></div>
+            <div class="progress-track" aria-label="Progresso da missão"><span></span></div>
+            <h2>1. Aprenda · 2. Pratique · 3. Revise</h2>
+            ${learningAid}
+            <div class="curriculum-note"><strong>O que esta trilha trabalha</strong><p>${escapeHtml(lesson)}</p></div>
+            <div class="curriculum-note"><strong>Prática do assunto</strong><p>${escapeHtml(practice)}</p><small>Você pode responder no caderno, desenhar ou conversar sobre sua ideia.</small></div>
+            <h3>Checkpoint da matéria</h3>
+            <p class="activity-prompt">${escapeHtml(question.prompt)}</p>
+            <div class="answer-list">${choices}</div>
+            <div class="feedback" id="answer-feedback" aria-live="polite"></div>
+            <div class="activity-actions"><button class="secondary-button" data-subject="${escapeHtml(subjectName)}">Escolher outro assunto</button><button class="primary-button" id="check-answer">Conferir resposta</button></div>
+          </section>`;
+      }
+
+      function render() {
+        updateHeader();
+        setNavigation(currentView === "topics" || currentView === "activity" ? "subjects" : currentView);
+        const container = document.getElementById("page-content");
+        if (currentView === "home") container.innerHTML = renderHome();
+        else if (currentView === "subjects") container.innerHTML = renderSubjects();
+        else if (currentView === "journey") container.innerHTML = renderJourney();
+        else if (currentView === "missions") container.innerHTML = renderMissions();
+        else if (currentView === "topics") container.innerHTML = renderTopics(selectedSubject);
+        else if (currentView === "activity") container.innerHTML = renderActivity(selectedSubject, selectedTopic);
+      }
+
+      function openPreferences() {
+        const yearOptions = Array.from({ length: 9 }, (_, i) => `${i + 1}º`).map(value => `<option value="${value}" ${state.year === value ? "selected" : ""}>${value} ano do Ensino Fundamental</option>`).join("") +
+          ["1º EM", "2º EM", "3º EM"].map(value => `<option value="${value}" ${state.year === value ? "selected" : ""}>${value.replace(" EM", " ano do Ensino Médio")}</option>`).join("");
+        document.getElementById("modal-root").innerHTML = `<div class="modal-backdrop" id="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <div class="modal-mark" aria-hidden="true">✳</div><h2 id="modal-title">${state.year ? "Seu jeito de aprender" : "Vamos preparar sua trilha!"}</h2>
+          <p>Conte um pouquinho sobre você. Assim, podemos deixar sua experiência mais a sua cara.</p>
+          <label class="field-label" for="student-name">Como podemos te chamar? <span style="color:#90968f;font-weight:400">(opcional)</span></label>
+          <input id="student-name" maxlength="32" value="${escapeHtml(state.name)}" placeholder="Seu nome ou apelido" style="width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:12px">
+          <label class="field-label" for="student-year">Em que ano você está?</label><select id="student-year"><option value="">Escolha sua série</option>${yearOptions}</select>
+          <div class="field-label">Como você gosta de aprender?</div><div class="style-options">
+            ${Object.entries(modes).map(([key, mode]) => `<button class="style-option ${state.mode === key ? "selected" : ""}" data-mode="${key}"><span>${mode.icon}</span>${mode.label}</button>`).join("")}
+          </div>
+          <div class="field-label">Escolha o visual da sua trilha</div><div class="theme-options" role="group" aria-label="Temas da interface">
+            <button type="button" class="theme-option ${state.theme === "light" ? "selected" : ""}" data-theme-choice="light" aria-pressed="${state.theme === "light"}"><span class="theme-swatch light" aria-hidden="true"></span><span><strong>Clássico</strong><small>Claro e natural</small></span></button>
+            <button type="button" class="theme-option ${state.theme === "dark" ? "selected" : ""}" data-theme-choice="dark" aria-pressed="${state.theme === "dark"}"><span class="theme-swatch dark" aria-hidden="true"></span><span><strong>Noturno</strong><small>Conforto à noite</small></span></button>
+            <button type="button" class="theme-option ${state.theme === "gothic" ? "selected" : ""}" data-theme-choice="gothic" aria-pressed="${state.theme === "gothic"}"><span class="theme-swatch gothic" aria-hidden="true"></span><span><strong>Gótico</strong><small>Elegante e misterioso</small></span></button>
+            <button type="button" class="theme-option ${state.theme === "sky" ? "selected" : ""}" data-theme-choice="sky" aria-pressed="${state.theme === "sky"}"><span class="theme-swatch sky" aria-hidden="true"></span><span><strong>Sky</strong><small>Leve como o céu</small></span></button>
+          </div><button class="primary-button" id="save-preferences">${state.year ? "Salvar preferências" : "Montar minha trilha →"}</button>
+        </section></div>`;
+        document.querySelectorAll("[data-mode]").forEach(button => button.addEventListener("click", () => {
+          document.querySelectorAll("[data-mode]").forEach(item => item.classList.toggle("selected", item === button));
+        }));
+        document.querySelectorAll("[data-theme-choice]").forEach(button => button.addEventListener("click", () => {
+          document.querySelectorAll("[data-theme-choice]").forEach(item => {
+            const selected = item === button;
+            item.classList.toggle("selected", selected);
+            item.setAttribute("aria-pressed", String(selected));
+          });
+        }));
+        document.getElementById("save-preferences").addEventListener("click", () => {
+          const year = document.getElementById("student-year").value;
+          if (!year) {
+            document.getElementById("student-year").focus();
+            showToast("Escolha seu ano para personalizar sua trilha.");
+            return;
+          }
+          state.name = document.getElementById("student-name").value.trim().slice(0, 32);
+          state.year = year;
+          const chosenMode = document.querySelector("[data-mode].selected");
+          state.mode = chosenMode ? chosenMode.dataset.mode : "quiz";
+          const chosenTheme = document.querySelector("[data-theme-choice].selected");
+          state.theme = chosenTheme ? chosenTheme.dataset.themeChoice : "light";
+          saveState();
+          document.getElementById("modal-root").innerHTML = "";
+          render();
+          showToast(`Sua trilha está pronta, ${state.name || "aprendiz"}! 🌱`);
+        });
+        document.getElementById("modal-backdrop").addEventListener("click", event => {
+          if (event.target.id === "modal-backdrop" && state.year) document.getElementById("modal-root").innerHTML = "";
+        });
+        document.getElementById("student-name").focus();
+      }
+
+      function openFeedback() {
+        const root = document.getElementById("modal-root");
+        root.innerHTML = `<div class="modal-backdrop" id="feedback-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+          <div class="modal-mark" aria-hidden="true">✉</div>
+          <h2 id="feedback-title">Como foi aprender hoje?</h2>
+          <p>Seu comentário ajuda a identificar o que funciona e o que precisa melhorar.</p>
+          <div class="feedback-form">
+            <label class="field-label" for="feedback-category">Sobre o que é seu feedback?</label>
+            <select id="feedback-category"><option value="experiencia">Experiência de uso</option><option value="conteudo">Conteúdo ou resposta</option><option value="problema">Problema ou erro</option><option value="acessibilidade">Acessibilidade</option><option value="ideia">Uma ideia</option></select>
+            <span class="field-label" id="rating-label">Como você avalia esta experiência? (opcional)</span>
+            <div class="rating-options" role="group" aria-labelledby="rating-label">
+              ${[1, 2, 3, 4, 5].map(value => `<button class="rating-option" type="button" data-rating="${value}" aria-label="${value} de 5" aria-pressed="false">★</button>`).join("")}
+            </div>
+            <label class="field-label" for="feedback-message">O que aconteceu ou o que você sugere?</label>
+            <textarea id="feedback-message" maxlength="1000" placeholder="Conte com suas palavras (até 1.000 caracteres)." required></textarea>
+            <small id="feedback-counter" class="profile-year">0/1000</small>
+            <p class="panel-subtitle">Este protótipo não tem servidor: o feedback fica salvo somente neste navegador e não é enviado para ninguém.</p>
+            <div class="feedback-error feedback bad" id="feedback-error" aria-live="polite"></div>
+            <div class="activity-actions"><button class="secondary-button" id="cancel-feedback" type="button">Cancelar</button><button class="primary-button" id="save-feedback" type="button">Salvar feedback</button></div>
+          </div>
+        </section></div>`;
+        document.querySelectorAll("[data-rating]").forEach(button => button.addEventListener("click", () => {
+          document.querySelectorAll("[data-rating]").forEach(item => {
+            const selected = Number(item.dataset.rating) <= Number(button.dataset.rating);
+            item.classList.toggle("selected", selected);
+            item.setAttribute("aria-pressed", String(Number(item.dataset.rating) === Number(button.dataset.rating)));
+          });
+        }));
+        document.getElementById("feedback-message").addEventListener("input", event => {
+          document.getElementById("feedback-counter").textContent = `${event.target.value.length}/1000`;
+        });
+        document.getElementById("cancel-feedback").addEventListener("click", () => { root.innerHTML = ""; });
+        document.getElementById("feedback-backdrop").addEventListener("click", event => {
+          if (event.target.id === "feedback-backdrop") root.innerHTML = "";
+        });
+        document.getElementById("save-feedback").addEventListener("click", () => {
+          const message = document.getElementById("feedback-message").value.trim();
+          const error = document.getElementById("feedback-error");
+          if (message.length < 5) {
+            error.textContent = "Escreva pelo menos cinco caracteres para enviar seu feedback.";
+            document.getElementById("feedback-message").focus();
+            return;
+          }
+          const previous = state.feedback;
+          const selectedRating = document.querySelector("[data-rating][aria-pressed='true']");
+          state.feedback = [{
+            category: document.getElementById("feedback-category").value,
+            rating: selectedRating ? Number(selectedRating.dataset.rating) : null,
+            message,
+            createdAt: new Date().toISOString()
+          }, ...state.feedback].slice(0, 30);
+          if (!saveState()) {
+            state.feedback = previous;
+            return;
+          }
+          root.innerHTML = "";
+          showToast("Feedback salvo neste navegador. Obrigado por ajudar! 💚");
+        });
+        document.getElementById("feedback-message").focus();
+      }
+
+      function showToast(message) {
+        const root = document.getElementById("toast-root");
+        root.innerHTML = `<div class="toast" role="status">${escapeHtml(message)}</div>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { root.innerHTML = ""; }, 3200);
+      }
+
+      function completeActivity() {
+        const key = `${selectedSubject}|${selectedTopic}`;
+        const earnedXp = state.completed.includes(key) ? 2 : 10;
+        const previousInterval = Number.isInteger(state.reviewSchedule[key]?.interval) ? state.reviewSchedule[key].interval : 0;
+        const interval = Math.min(previousInterval ? previousInterval * 2 : 1, 30);
+        if (!state.completed.includes(key)) {
+          state.completed.push(key);
+        }
+        state.reviewSchedule[key] = { interval, due: addDays(today(), interval) };
+        state.xp += earnedXp;
+        saveState();
+        selectedAnswer = null;
+        currentView = "journey";
+        activityCorrect = false;
+        render();
+        showToast(`Missão concluída! +${earnedXp} XP para sua trilha 🎉`);
+      }
+
+      document.addEventListener("click", event => {
+        const viewButton = event.target.closest("[data-view]");
+        if (viewButton) {
+          currentView = viewButton.dataset.view;
+          selectedSubject = null;
+          selectedTopic = "";
+          render();
+          return;
+        }
+        const subjectButton = event.target.closest("[data-subject]");
+        if (subjectButton) {
+          selectedSubject = subjectButton.dataset.subject;
+          if (subjectButton.dataset.topic) {
+            selectedTopic = subjectButton.dataset.topic;
+            selectedAnswer = null;
+            activityCorrect = false;
+            currentView = "activity";
+          } else {
+            currentView = "topics";
+          }
+          render();
+          return;
+        }
+        const topicButton = event.target.closest("[data-topic]");
+        if (topicButton) {
+          selectedSubject = topicButton.dataset.subject;
+          selectedTopic = topicButton.dataset.topic;
+          selectedAnswer = null;
+          activityCorrect = false;
+          currentView = "activity";
+          render();
+          return;
+        }
+        const answerButton = event.target.closest("[data-answer]");
+        if (answerButton) {
+          selectedAnswer = Number(answerButton.dataset.answer);
+          document.querySelectorAll("[data-answer]").forEach(button => button.classList.toggle("selected", button === answerButton));
+          return;
+        }
+        if (event.target.closest("#check-answer") && activityCorrect) {
+          completeActivity();
+          return;
+        }
+        if (event.target.closest("#check-answer")) {
+          const feedback = document.getElementById("answer-feedback");
+          if (selectedAnswer === null) {
+            feedback.textContent = "Escolha uma resposta antes de conferir.";
+            feedback.className = "feedback bad";
+            return;
+          }
+          const year = Number.parseInt(state.year, 10);
+          const stage = isHighSchool() ? 2 : year <= 3 ? 0 : year <= 6 ? 1 : 2;
+          const question = questions[selectedSubject]?.[stage];
+          const questionKey = `${selectedSubject}|${selectedTopic}`;
+          state.attempts[questionKey] = (Number.isInteger(state.attempts[questionKey]) ? state.attempts[questionKey] : 0) + 1;
+          saveState();
+          if (selectedAnswer === question.answer) {
+            feedback.textContent = `Isso mesmo! ${question.explain}`;
+            feedback.className = "feedback good";
+            document.querySelectorAll("[data-answer]").forEach(button => {
+              if (Number(button.dataset.answer) === question.answer) button.classList.add("correct");
+            });
+            document.getElementById("check-answer").textContent = "Concluir missão ✓";
+            activityCorrect = true;
+          } else {
+            feedback.textContent = `Ainda não. Tente de novo. Dica: ${question.lesson}`;
+            feedback.className = "feedback bad";
+            document.querySelectorAll("[data-answer]").forEach(button => {
+              button.classList.toggle("incorrect", Number(button.dataset.answer) === selectedAnswer);
+              button.classList.remove("selected");
+            });
+            selectedAnswer = null;
+          }
+        }
+        if (event.target.closest('[data-action="start"]')) {
+          currentView = "subjects";
+          render();
+          return;
+        }
+        if (event.target.closest('[data-action="owl-tip"]')) {
+          owlTipIndex = (owlTipIndex + 1) % owlTips.length;
+          const tip = document.getElementById("owl-tip");
+          if (tip) tip.textContent = owlTips[owlTipIndex];
+        }
+      });
+
+      document.querySelectorAll(".nav-item").forEach(button => button.addEventListener("click", () => {
+        currentView = button.dataset.view;
+        selectedSubject = null;
+        selectedTopic = "";
+        render();
+      }));
+      document.getElementById("settings-button").addEventListener("click", openPreferences);
+      document.getElementById("feedback-button").addEventListener("click", openFeedback);
+      document.getElementById("theme-button").addEventListener("click", () => {
+        state.theme = state.theme === "dark" || state.theme === "gothic" ? "light" : "dark";
+        saveState();
+        updateHeader();
+      });
+      render();
+      if (!state.year) openPreferences();
+    })();
+  </script>
+</body>
+</html>
