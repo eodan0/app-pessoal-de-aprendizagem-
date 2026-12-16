@@ -582,7 +582,9 @@
 
       function yearLabel(value = state.year) {
         if (!value) return "Escolha sua série";
-        return value.endsWith("º EM") ? value : `${value}º ano`;
+        if (value.endsWith("º EM")) return value;
+        if (value.endsWith("º")) return `${value} ano`;
+        return `${value}º ano`;
       }
 
       function isHighSchool() {
