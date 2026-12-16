@@ -56,8 +56,10 @@ contraste mínimo da [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/cont
 
 ## Publicação e dados
 
-O projeto é uma aplicação estática e pode ser publicado pelo GitHub Pages usando
-GitHub Actions. O progresso permanece no mesmo navegador e na mesma origem por
+O projeto é uma aplicação estática publicada no
+[GitHub Pages](https://eodan0.github.io/app-pessoal-de-aprendizagem-/); atualizações
+enviadas à branch `main` são implantadas pelo GitHub Actions. O progresso permanece
+no mesmo navegador e na mesma origem por
 meio do `localStorage`; não há conta, sincronização entre dispositivos ou migração
 automática dos dados salvos em outro endereço. Feedbacks também ficam apenas no
 dispositivo e navegador em que foram registrados.
