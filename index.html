@@ -559,6 +559,10 @@
       .hero { min-height: 205px; grid-template-columns: 1fr; padding: 24px; }
       .hero-art { position: absolute; right: -25px; bottom: -12px; opacity: .25; }
       .hero-copy { max-width: 330px; }
+      :root[data-theme="gothic"] .hero-art,
+      :root[data-theme="sky"] .hero-art { display: none; }
+      :root[data-theme="sky"] .hero::before { top: auto; right: 20px; bottom: 20px; opacity: .3; }
+      :root[data-theme="sky"] .hero::after { top: -205px; right: -115px; }
       .lower-grid { grid-template-columns: 1fr; }
       .topic-list { grid-template-columns: 1fr; }
     }
