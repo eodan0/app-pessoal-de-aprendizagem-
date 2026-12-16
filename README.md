@@ -14,7 +14,10 @@ somente neste navegador, sem envio a um servidor.
 
 O protótipo inclui Português, Matemática, Ciências, Geografia, História, Inglês,
 Artes e Educação Física. Em cada matéria, escolha um assunto e responda a um
-desafio interativo. O conteúdo é demonstrativo e pode ser ampliado para cada série.
+desafio interativo. O conteúdo atual é demonstrativo, não um curso completo para
+cada série: as trilhas agrupam anos em três faixas curriculares e reutilizam poucas
+lições e questões de exemplo. Ainda faltam sequências anuais completas, conteúdos
+e avaliações próprios por habilidade da BNCC, além de revisão pedagógica sistemática.
 A professora coruja Olívia apresenta dicas breves que podem ser alternadas na tela inicial.
 
 ## Estrutura de uma aula
@@ -53,6 +56,15 @@ contraste mínimo da [WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/cont
 - Incluir metas de aprendizagem curtas, acompanhamento de confiança e opção de
   revisar o progresso por assunto.
 - Verificar contraste, navegação por teclado e legibilidade em todos os temas.
+
+## Referências visuais
+
+O tema Gótico agora usa silhuetas de arco ogival, molduras ornamentais discretas,
+ameixa escura e detalhes de latão, inspirados em elementos da
+[arquitetura gótica](https://www.britannica.com/art/Gothic-architecture).
+Sky usa gradientes de horizonte, nuvens leves e superfícies translúcidas,
+com inspiração em [fotografias de céus e nuvens](https://unsplash.com/s/photos/pastel-sky).
+As formas e efeitos da interface são feitos em CSS; nenhuma imagem externa é copiada.
 
 ## Publicação e dados
 

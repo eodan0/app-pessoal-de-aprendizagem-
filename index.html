@@ -70,8 +70,8 @@
     .primary-button:hover { transform: translateY(-1px); background: #ffe28c; }
     .hero-art { position: relative; z-index: 1; display: grid; place-items: center; }
     .owl-orbit { position: relative; display: grid; width: 155px; height: 155px; place-items: center; border: 1px solid rgb(255 255 255 / 13%); border-radius: 48% 52% 50% 46%; background: #376d55; transform: rotate(-5deg); }
-    .owl-orbit span { font-size: 82px; filter: drop-shadow(0 10px 5px rgb(0 0 0 / 15%)); }
-    .owl-caption { position: absolute; right: -9px; bottom: 3px; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; background: #fff; color: #284b38; font-size: 10px; font-weight: 800; transform: rotate(5deg); }
+    .owl-orbit > span:first-child { font-size: 82px; filter: drop-shadow(0 10px 5px rgb(0 0 0 / 15%)); }
+    .owl-caption { position: absolute; right: -9px; bottom: 3px; z-index: 2; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; background: #fff; color: #284b38; font-size: 10px; font-weight: 800; white-space: nowrap; transform: rotate(5deg); }
     .sparkle { position: absolute; color: #f6d875; font-size: 24px; }
     .sparkle.one { top: 5px; right: 8px; }
     .sparkle.two { bottom: 8px; left: 3px; font-size: 16px; }
@@ -302,6 +302,223 @@
     :root[data-theme="sky"] .owl-coach-icon { background: #d1eaf6; }
     :root[data-theme="sky"] .theme-option.selected { background: #e6f4fb; }
     :root[data-theme="sky"] .modal .primary-button { background: var(--green); }
+    :root[data-theme="gothic"] body {
+      background: radial-gradient(ellipse at 76% 0%, #302039 0, transparent 34%), linear-gradient(180deg, #17111c, #100c14);
+    }
+    :root[data-theme="gothic"] .sidebar {
+      position: fixed;
+      background: linear-gradient(180deg, #211527, #15101a 76%);
+      border-right-color: #49364f;
+      box-shadow: 10px 0 40px rgb(0 0 0 / 18%);
+    }
+    :root[data-theme="gothic"] .sidebar::after {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 2px;
+      background: linear-gradient(transparent, #a77748 24%, #805b87 72%, transparent);
+      content: "";
+    }
+    :root[data-theme="gothic"] .brand,
+    :root[data-theme="gothic"] .welcome h1,
+    :root[data-theme="gothic"] .hero h2,
+    :root[data-theme="gothic"] .section-heading h2,
+    :root[data-theme="gothic"] .panel h3,
+    :root[data-theme="gothic"] .activity-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    :root[data-theme="gothic"] .brand-mark {
+      border: 1px solid #d5b17b;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #704e7f, #302039 75%);
+      box-shadow: 0 0 22px rgb(191 143 209 / 24%);
+    }
+    :root[data-theme="gothic"] .hero {
+      min-height: 258px;
+      border: 1px solid #654b6e;
+      background: linear-gradient(116deg, #22152d 0%, #47283e 58%, #2b1d3b 100%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 7%), 0 18px 42px rgb(0 0 0 / 22%);
+    }
+    :root[data-theme="gothic"] .hero::before {
+      position: absolute;
+      top: 21px;
+      right: 31%;
+      color: #d1ae77;
+      content: "✦";
+      font-size: 18px;
+      opacity: .8;
+    }
+    :root[data-theme="gothic"] .hero::after {
+      right: 15%;
+      bottom: -174px;
+      width: 325px;
+      height: 390px;
+      border: 1px solid rgb(209 174 119 / 23%);
+      border-radius: 50% 50% 4px 4px;
+      background: linear-gradient(180deg, rgb(145 100 154 / 12%), transparent 64%);
+    }
+    :root[data-theme="gothic"] .hero .eyebrow { color: #e1c48f; }
+    :root[data-theme="gothic"] .hero p { color: #e1d4e5; }
+    :root[data-theme="gothic"] .hero-art { min-width: 190px; }
+    :root[data-theme="gothic"] .owl-orbit {
+      width: 184px;
+      height: 190px;
+      border: 1px solid #c09a65;
+      border-radius: 50% 50% 18px 18px;
+      background: radial-gradient(ellipse at 50% 30%, #684b70, #382540 74%);
+      box-shadow: 0 0 0 8px rgb(221 185 128 / 6%), 0 0 42px rgb(196 143 217 / 25%);
+      transform: rotate(0);
+    }
+    :root[data-theme="gothic"] .owl-orbit::before {
+      position: absolute;
+      inset: 11px 11px 0;
+      border: 1px solid rgb(223 194 147 / 36%);
+      border-bottom: 0;
+      border-radius: 50% 50% 0 0;
+      content: "";
+      pointer-events: none;
+    }
+    :root[data-theme="gothic"] .owl-caption {
+      border-color: #a88458;
+      background: #211727;
+      color: #e4c891;
+    }
+    :root[data-theme="gothic"] .primary-button {
+      background: linear-gradient(135deg, #e6cc98, #bd925e);
+      box-shadow: 0 8px 20px rgb(0 0 0 / 22%);
+    }
+    :root[data-theme="gothic"] .subject-card {
+      position: relative;
+      overflow: hidden;
+      border-color: #49364f;
+      border-radius: 17px 17px 13px 13px;
+      background: linear-gradient(145deg, #2b2033, #211925 78%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 5%);
+    }
+    :root[data-theme="gothic"] .subject-card::after {
+      position: absolute;
+      top: 10px;
+      right: 13px;
+      color: #c5a16e;
+      content: "✧";
+      font-size: 15px;
+      opacity: .7;
+    }
+    :root[data-theme="gothic"] .subject-card:hover {
+      border-color: #9c78a9;
+      box-shadow: 0 12px 28px rgb(0 0 0 / 28%), 0 0 20px rgb(178 125 197 / 12%);
+    }
+    :root[data-theme="gothic"] .owl-coach {
+      border-color: #5a4162;
+      background: linear-gradient(110deg, #302339, #241a2c);
+      box-shadow: inset 3px 0 #b88d61;
+    }
+    :root[data-theme="gothic"] .owl-coach-icon { border: 1px solid #705378; }
+    :root[data-theme="gothic"] .mission-icon { background: #3a2b3e; }
+    :root[data-theme="gothic"] .streak-day.active span { background: #c49a62; color: #211727; }
+    :root[data-theme="sky"] body {
+      background:
+        radial-gradient(ellipse at 72% 5%, rgb(255 255 255 / 90%) 0, transparent 29%),
+        linear-gradient(180deg, #e8f7ff 0%, #f8fcff 54%, #eaf5ff 100%);
+      background-attachment: fixed;
+    }
+    :root[data-theme="sky"] .sidebar {
+      background: linear-gradient(180deg, rgb(255 255 255 / 94%), rgb(239 249 255 / 90%));
+      border-right-color: #d1e7f4;
+      box-shadow: 8px 0 35px rgb(60 118 155 / 7%);
+    }
+    :root[data-theme="sky"] .brand-mark {
+      border-radius: 12px 12px 16px 12px;
+      background: linear-gradient(145deg, #5ab2d5, #367ea9);
+      box-shadow: 0 7px 16px rgb(54 126 169 / 24%);
+    }
+    :root[data-theme="sky"] .hero {
+      min-height: 258px;
+      border: 1px solid #75b7d4;
+      background: linear-gradient(112deg, #287da9 0%, #53a9ce 58%, #88cbe2 100%);
+      box-shadow: 0 18px 40px rgb(48 127 168 / 18%);
+    }
+    :root[data-theme="sky"] .hero::before {
+      position: absolute;
+      top: 52px;
+      right: 24%;
+      z-index: 0;
+      width: 112px;
+      height: 33px;
+      border-radius: 50px;
+      background: rgb(255 255 255 / 59%);
+      box-shadow: 24px 12px 0 -8px rgb(255 255 255 / 59%), -21px 13px 0 -10px rgb(255 255 255 / 59%);
+      content: "";
+      filter: blur(.3px);
+    }
+    :root[data-theme="sky"] .hero::after {
+      top: -135px;
+      right: 8%;
+      bottom: auto;
+      width: 320px;
+      height: 320px;
+      border: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(255 246 196 / 70%) 0 19%, rgb(255 255 255 / 22%) 20% 44%, transparent 45%);
+    }
+    :root[data-theme="sky"] .hero-art { min-width: 190px; }
+    :root[data-theme="sky"] .owl-orbit {
+      width: 184px;
+      height: 184px;
+      border: 1px solid rgb(255 255 255 / 78%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #ffffff, #d9f3ff 70%);
+      box-shadow: 0 16px 38px rgb(29 86 119 / 20%), inset 0 0 0 8px rgb(255 255 255 / 38%);
+      animation: sky-float 5s ease-in-out infinite;
+    }
+    :root[data-theme="sky"] .owl-caption {
+      border-color: #b6dce9;
+      background: #fff;
+      color: #286987;
+    }
+    :root[data-theme="sky"] .primary-button {
+      background: linear-gradient(135deg, #fff0b7, #ffdb85);
+      box-shadow: 0 8px 20px rgb(21 82 114 / 22%);
+    }
+    :root[data-theme="sky"] .subject-card,
+    :root[data-theme="sky"] .panel,
+    :root[data-theme="sky"] .topic-card,
+    :root[data-theme="sky"] .activity-card,
+    :root[data-theme="sky"] .top-chip,
+    :root[data-theme="sky"] .icon-button {
+      border-color: rgb(255 255 255 / 88%);
+      background: rgb(255 255 255 / 82%);
+      box-shadow: 0 8px 24px rgb(58 116 151 / 8%);
+      backdrop-filter: blur(12px);
+    }
+    :root[data-theme="sky"] .subject-card {
+      border-radius: 18px 18px 14px 14px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    :root[data-theme="sky"] .subject-card:hover {
+      border-color: #8bc8e1;
+      box-shadow: 0 14px 28px rgb(47 125 165 / 16%);
+    }
+    :root[data-theme="sky"] .subject-emoji {
+      border: 1px solid rgb(255 255 255 / 85%);
+      border-radius: 14px 14px 14px 7px;
+      box-shadow: 0 5px 13px rgb(66 139 176 / 12%);
+    }
+    :root[data-theme="sky"] .owl-coach {
+      border-color: rgb(255 255 255 / 90%);
+      background: linear-gradient(110deg, rgb(255 255 255 / 86%), rgb(226 245 255 / 85%));
+      box-shadow: 0 10px 28px rgb(67 127 161 / 8%);
+      backdrop-filter: blur(14px);
+    }
+    :root[data-theme="sky"] .owl-coach-icon { box-shadow: 0 5px 14px rgb(61 130 168 / 12%); }
+    :root[data-theme="sky"] .streak-panel {
+      border-color: #d6e8f2;
+      background: linear-gradient(145deg, #fff9e6, #fff 85%);
+    }
+    :root[data-theme="sky"] .streak-day.active span { background: #ffd879; color: #57451c; }
+    @keyframes sky-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
     @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .hidden { display: none !important; }
     @media (max-width: 980px) {
